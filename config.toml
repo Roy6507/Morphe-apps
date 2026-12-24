@@ -1,46 +1,49 @@
-enable-module-update = true # set this to false if you do not want to receive updates for the module
+enable-module-update = false # 不產生 Magisk/KernelSU 模組，關閉模組更新
 parallel-jobs = 1
 
 # add 'enabled = false' for not patching a specific app or remove it from the config
 # see https://github.com/j-hc/revanced-magisk-module/blob/main/CONFIG.md for more detailed explanations
-
 # you can use rvmm-config-gen to generate a config
 
 [YouTube-Morphe]
 app-name = "YouTube"
-build-mode = "both"
+build-mode = "apk"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube"
 archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.youtube"
-enable-update-checks = true
-
-[Music-Morphe]
-app-name = "Music"
-build-mode = "both"
-arch = "both"
-apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/youtube-music"
-archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music"
-enable-update-checks = true
-
-[Reddit-Morphe]
-app-name = "Reddit"
-build-mode = "apk"
-apkmirror-dlurl = "https://www.apkmirror.com/apk/redditinc/reddit/"
-archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.reddit.frontpage"
-dpi = "120-640dpi"
-enable-update-checks = true
 
 [GooglePhotos]
-build-mode = "both"
-patches-source = "RookieEnough/De-Vanced"
-rv-brand = "DeVanced"
+build-mode = "apk"
+patches-source = "kasimeka/morphe-patches"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/photos/"
 archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.apps.photos"
-enable-update-checks = true
 
 [Twitter]
+build-mode = "apk"
 patches-source = "crimera/piko"
-patches-version = "dev"
+patches-version = "latest" # 若想追預發行版請改回 "dev"
 rv-brand = "Piko"
 archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.twitter.android"
 included-patches = "'NewX: Restore Twitter branding'"
-enable-update-checks = true
+
+[Gboard]
+app-name = "Gboard"
+build-mode = "apk"
+arch = "arm64-v8a"
+version = "auto" # 若比對不到 APKMirror 版本，請改填如 "18.8.3.1022711984"
+patches-source = "jasonwu1994/Gboard-patches"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/gboard/"
+
+[Spotify]
+app-name = "Spotify"
+build-mode = "apk"
+arch = "all" # 官方補丁僅驗證 universal nodpi 版
+patches-source = "spicetify/morphe-patches"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/spotify-ab/spotify-music-podcasts/"
+
+[LINE]
+app-name = "LINE"
+build-mode = "apk"
+arch = "arm64-v8a"
+dpi = "120-640dpi 120-480dpi 480-640dpi"
+patches-source = "andrewliang25/morphe-patches"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/line-corporation/line/"
