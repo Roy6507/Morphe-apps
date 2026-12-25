@@ -425,7 +425,11 @@ dl_apkmirror() {
 	if [ "$arch" = "arm-v7a" ]; then arch="armeabi-v7a"; fi
 	local resp node app_table apkmname dlurl=""
 	apkmname=$($HTMLQ "h1.marginZero" --text <<<"$__APKMIRROR_RESP__")
-	apkmname="${apkmname,,}" apkmname="${apkmname// /-}" apkmname="${apkmname//[^a-z0-9-]/}"
+	apkmname="${apkmname,,}"
+	apkmname="${apkmname// /-}"
+	apkmname="${apkmname//[^a-z0-9-]/}"
+	apkmname=$(sed -E 's/-+/-/g; s/^-|-$//g' <<<"$apkmname")
+	version=$(sed -E 's/-(arm64-v8a|arm-v7a|armeabi-v7a|x86_64|x86)$//; s/-release$//' <<<"$version")
 	url="${url}/${apkmname}-${version//./-}-release/"
 	resp=$(req "$url" -) || return 1
 	node=$($HTMLQ "div.table-row.headerFont:nth-last-child(1)" -r "span:nth-child(n+3)" <<<"$resp")
