@@ -29,14 +29,15 @@ included-patches = "'NewX: Restore Twitter branding'"
 app-name = "Gboard"
 build-mode = "apk"
 arch = "arm64-v8a"
-version = "auto" # 若比對不到 APKMirror 版本，請改填如 "18.8.3.1022711984"
+version = "18.8.3.1022711984"
 patches-source = "jasonwu1994/Gboard-patches"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/gboard/"
 
 [Spotify]
 app-name = "Spotify"
 build-mode = "apk"
-arch = "all" # 官方補丁僅驗證 universal nodpi 版
+arch = "all"
+pkg-name = "com.spotify.music"
 patches-source = "spicetify/morphe-patches"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/spotify-ab/spotify-music-podcasts/"
 
