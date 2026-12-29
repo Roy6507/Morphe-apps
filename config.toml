@@ -23,7 +23,7 @@ patches-source = "crimera/piko"
 patches-version = "latest" # 若想追預發行版請改回 "dev"
 rv-brand = "Piko"
 archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.twitter.android"
-included-patches = "'NewX: Restore Twitter branding'"
+included-patches = "'NewX: Restore Twitter branding' 'NewX: Clone'"
 
 [Gboard]
 app-name = "Gboard"
