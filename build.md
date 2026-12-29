@@ -33,5 +33,5 @@ Patches: jasonwu1994/Gboard-patches/patches-5.3.0.mpp
 Patches: kasimeka/morphe-patches/patches-1.3.4.mpp  
 Patches: andrewliang25/morphe-patches/patches-5.1.0.mpp  
 Patches: spicetify/morphe-patches/patches-1.4.0.mpp  
-Patches: crimera/piko/patches-3.13.0.mpp    
-Patches: MorpheApp/morphe-patches/patches-2.8.0.mpp          
+Patches: crimera/piko/patches-3.13.0.mpp  
+Patches: MorpheApp/morphe-patches/patches-2.8.0.mpp    
