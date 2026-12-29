@@ -383,7 +383,7 @@ apkmirror_search() {
 	local resp="$1" dpi="$2" arch="$3" apk_bundle="$4"
 	local dlurl="" node app_table emptyCheck
 
-	local apparch=('universal' 'noarch' 'arm64-v8a + armeabi-v7a')
+	local apparch=('universal' 'noarch' 'arm64-v8a + armeabi-v7a' 'arm64-v8a + armeabi-v7a + x86_64' 'arm64-v8a + armeabi-v7a + x86 + x86_64')
 	if [ "$arch" != "all" ]; then
 		apparch+=("$arch")
 	fi
@@ -401,6 +401,7 @@ apkmirror_search() {
 		app_table=$($HTMLQ --text --ignore-whitespace <<<"$node")
 		if [ "$(sed -n 3p <<<"$app_table")" != "$apk_bundle" ]; then continue; fi
 		dlurl=$($HTMLQ --base https://www.apkmirror.com --attribute href "div:nth-child(1) > a:nth-child(1)" <<<"$node")
+		if [[ "$dlurl" == *lite_beta* || "$dlurl" == *lite_release* ]]; then continue; fi
 		if isoneof "$(sed -n 6p <<<"$app_table")" "${appdpi[@]}" &&
 			isoneof "$(sed -n 4p <<<"$app_table")" "${apparch[@]}"; then
 			echo "$dlurl"
