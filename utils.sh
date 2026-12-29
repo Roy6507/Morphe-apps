@@ -522,13 +522,28 @@ dl_uptodown() {
 			file_type=$($HTMLQ -w -t ".content > :nth-child($n) > .v-file > span" <<<"$files") || return 1
 			if [ "$file_type" = "xapk" ]; then is_bundle=true; else is_bundle=false; fi
 			data_file_id=$($HTMLQ ".content > :nth-child($n) > .v-report" --attribute data-file-id <<<"$files") || return 1
-			resp=$(req "${uptodown_dlurl}/download/${data_file_id}-x" -)
+			resp=$(req "${uptodown_dlurl}/download/${data_file_id}-x" -) || return 1
 			break
 		done
 		if [ $n -eq 12 ]; then return 1; fi
 	fi
 	local data_url
-	data_url=$($HTMLQ "#detail-download-button" --attribute data-url <<<"$resp") || return 1
+	data_url=$($HTMLQ "#detail-download-button" --attribute data-url <<<"$resp" 2>/dev/null | head -n1 || :)
+	if [ -z "$data_url" ]; then
+		data_url=$($HTMLQ '[data-button-id="detail-download-button"]' --attribute data-url <<<"$resp" 2>/dev/null | head -n1 || :)
+	fi
+	if [ -z "$data_url" ]; then
+		data_url=$($HTMLQ '[data-url]' --attribute data-url <<<"$resp" 2>/dev/null | awk 'length >= 20 {print; exit}' || :)
+	fi
+	if [ -z "$data_url" ]; then
+		data_url=$(grep -oE 'https://dw\.uptodown\.com/dwn/[^"'\'' <>]+' <<<"$resp" | head -n1 | sed 's|https://dw\.uptodown\.com/dwn/||' || :)
+	fi
+	if [ -z "$data_url" ]; then
+		local dbg_title
+		dbg_title=$($HTMLQ --text "title" <<<"$resp" 2>/dev/null | xargs || :)
+		epr "Uptodown data-url is empty (title='${dbg_title}', resp_len=${#resp}, n=${n-})"
+		return 1
+	fi
 	if [ $is_bundle = true ]; then
 		req "https://dw.uptodown.com/dwn/${data_url}" "$output.apkm" || return 1
 		merge_splits "${output}.apkm" "${output}"
