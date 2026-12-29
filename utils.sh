@@ -401,7 +401,7 @@ apkmirror_search() {
 		app_table=$($HTMLQ --text --ignore-whitespace <<<"$node")
 		if [ "$(sed -n 3p <<<"$app_table")" != "$apk_bundle" ]; then continue; fi
 		dlurl=$($HTMLQ --base https://www.apkmirror.com --attribute href "div:nth-child(1) > a:nth-child(1)" <<<"$node")
-		if [[ "$dlurl" == *lite_beta* || "$dlurl" == *lite_release* ]]; then continue; fi
+		if [[ "$dlurl" == *lite_beta* || "$dlurl" == *lite_release* || "$dlurl" == *-beta-* ]]; then continue; fi
 		if isoneof "$(sed -n 6p <<<"$app_table")" "${appdpi[@]}" &&
 			isoneof "$(sed -n 4p <<<"$app_table")" "${apparch[@]}"; then
 			echo "$dlurl"
