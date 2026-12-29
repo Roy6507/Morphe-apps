@@ -533,22 +533,25 @@ dl_uptodown() {
 		data_url=$($HTMLQ '[data-button-id="detail-download-button"]' --attribute data-url <<<"$resp" 2>/dev/null | head -n1 || :)
 	fi
 	if [ -z "$data_url" ]; then
-		data_url=$($HTMLQ '[data-url]' --attribute data-url <<<"$resp" 2>/dev/null | awk 'length >= 20 {print; exit}' || :)
+		data_url=$(grep -oE 'https://dw[0-9]*\.uptodown\.com/dwn/[^"'\'' <>]+' <<<"$resp" | head -n1 || :)
 	fi
 	if [ -z "$data_url" ]; then
-		data_url=$(grep -oE 'https://dw\.uptodown\.com/dwn/[^"'\'' <>]+' <<<"$resp" | head -n1 | sed 's|https://dw\.uptodown\.com/dwn/||' || :)
+		data_url=$($HTMLQ '[data-url]' --attribute data-url <<<"$resp" 2>/dev/null | awk 'length >= 20 && $0 !~ /^https?:\/\// {print; exit}' || :)
 	fi
 	if [ -z "$data_url" ]; then
-		local dbg_title
+		local dbg_title dbg_btn dbg_urls
 		dbg_title=$($HTMLQ --text "title" <<<"$resp" 2>/dev/null | xargs || :)
-		epr "Uptodown data-url is empty (title='${dbg_title}', resp_len=${#resp}, n=${n-})"
+		dbg_btn=$($HTMLQ "button, a.button" <<<"$resp" 2>/dev/null | grep -iE "download|google|play|data-url|detail-download" | head -n5 | tr '\n' ' ' || :)
+		dbg_urls=$($HTMLQ '[data-url]' --attribute data-url <<<"$resp" 2>/dev/null | head -n5 | tr '\n' ' ' || :)
+		epr "Uptodown data-url is empty (title='${dbg_title}', url='${versionURL}', resp_len=${#resp}, n=${n-}, data_urls='${dbg_urls}', btn='${dbg_btn:0:300}')"
 		return 1
 	fi
+	if [[ "$data_url" != http* ]]; then data_url="https://dw.uptodown.com/dwn/${data_url}"; fi
 	if [ $is_bundle = true ]; then
-		req "https://dw.uptodown.com/dwn/${data_url}" "$output.apkm" || return 1
+		req "$data_url" "$output.apkm" || return 1
 		merge_splits "${output}.apkm" "${output}"
 	else
-		req "https://dw.uptodown.com/dwn/${data_url}" "$output"
+		req "$data_url" "$output"
 	fi
 }
 get_uptodown_pkg_name() { $HTMLQ --text "tr.full:nth-child(1) > td:nth-child(3)" <<<"$__UPTODOWN_RESP_PKG__"; }
