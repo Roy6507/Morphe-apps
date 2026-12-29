@@ -39,6 +39,7 @@ arch = "all"
 pkg-name = "com.spotify.music"
 patches-source = "spicetify/morphe-patches"
 apkmirror-dlurl = "https://www.apkmirror.com/apk/spotify-ab/spotify-music-podcasts/"
+uptodown-dlurl = "https://spotify.en.uptodown.com/android"
 
 [LINE]
 app-name = "LINE"
